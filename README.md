@@ -53,8 +53,7 @@ maintained with ❤️ by
 
 ### Plugins
 
--   [Vue Router](https://github.com/vuejs/router)
-    -   [`unplugin-vue-router`](https://github.com/posva/unplugin-vue-router) - File system based routing
+-   [Vue Router](https://github.com/vuejs/router) - File-based routing with `vue-router/vite`
 -   [Pinia](https://pinia.vuejs.org) - Intuitive, type safe, light and flexible Store for Vue using the composition api
 -   [`unplugin-vue-components`](https://github.com/antfu/unplugin-vue-components) - Components auto import
 -   [`unplugin-auto-import`](https://github.com/antfu/unplugin-auto-import) - Directly use Vue Composition API and others without importing
@@ -63,7 +62,7 @@ maintained with ❤️ by
 -   [Vue I18n](https://github.com/intlify/vue-i18n-next) - Internationalization
     -   [`@intlify/unplugin-vue-i18n`](https://github.com/intlify/bundle-tools/tree/main/packages/unplugin-vue-i18n) - Unplugin for Vue I18n
 -   [VueUse](https://github.com/antfu/vueuse) - Collection of useful composition APIs
--   [`@vueuse/head`](https://github.com/vueuse/head) - Manipulate document head reactively
+-   [`@unhead/vue`](https://unhead.unjs.io/) - Manage the document head reactively
 
 ### Coding Style
 
@@ -86,7 +85,7 @@ maintained with ❤️ by
 
 ## Try it now!
 
-> @volverjs/ui-vue-starter requires Node >=14.18
+> Requires Node.js `^24.15.0 || >=26.0.0`. Use Node.js 26 LTS for development (`nvm use`).
 
 ### GitHub Template
 

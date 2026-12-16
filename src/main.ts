@@ -1,7 +1,7 @@
 import type { AppModule } from '~/types'
 import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
-import { createHead } from '@vueuse/head'
+import { createHead } from '@unhead/vue/client'
 import { createPinia } from 'pinia'
 import { routes } from 'vue-router/auto-routes'
 import App from '~/App.vue'

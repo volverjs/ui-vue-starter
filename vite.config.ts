@@ -3,8 +3,8 @@ import path from 'path'
 import Vue from '@vitejs/plugin-vue'
 import ESLint from 'vite-plugin-eslint'
 import Stylelint from 'vite-plugin-stylelint'
-import VueRouter from 'unplugin-vue-router/vite'
-import { getPascalCaseRouteName } from 'unplugin-vue-router'
+import VueRouter from 'vue-router/vite'
+import { getPascalCaseRouteName } from 'vue-router/unplugin'
 import Components from 'unplugin-vue-components/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import VueI18n from '@intlify/unplugin-vue-i18n/vite'
@@ -15,7 +15,7 @@ import WebfontDownload from 'vite-plugin-webfont-dl'
 export default defineConfig({
 	resolve: {
 		alias: {
-			'~/': `${path.resolve(__dirname, 'src')}/`,
+			'~/': `${path.resolve(import.meta.dirname, 'src')}/`,
 		},
 	},
 
@@ -31,9 +31,9 @@ export default defineConfig({
 		// https://github.com/ModyQyW/vite-plugin-stylelint
 		Stylelint(),
 
-		// https://github.com/posva/unplugin-vue-router
 		VueRouter({
-			getRouteName: (routeNode) => getPascalCaseRouteName(routeNode),
+			caseSensitive: false,
+			getRouteName: getPascalCaseRouteName,
 		}),
 
 		// https://github.com/antfu/unplugin-vue-components
@@ -62,7 +62,7 @@ export default defineConfig({
 				'vue',
 				'vue-router',
 				'vue-i18n',
-				'@vueuse/head',
+				{ '@unhead/vue': ['useHead', 'useSeoMeta'] },
 				'@vueuse/core',
 				'pinia',
 			],
@@ -76,7 +76,7 @@ export default defineConfig({
 
 		// https://github.com/intlify/bundle-tools/tree/main/packages/unplugin-vue-i18n
 		VueI18n({
-			include: [path.resolve(__dirname, './src/locales/**')],
+			include: [path.resolve(import.meta.dirname, './src/locales/**')],
 		}),
 
 		// https://github.com/antfu/vite-plugin-pwa
